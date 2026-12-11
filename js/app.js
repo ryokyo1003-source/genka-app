@@ -20,6 +20,7 @@ const App = {
     'order': OrderView,
     'inventory': InventoryListView,
     'pricelist': PriceListView,
+    'stocktake': StocktakeView,
   },
 
   async init() {
@@ -267,6 +268,10 @@ const App = {
       <button class="nav-btn" data-view="inventory">
         <span class="nav-icon">🗂️</span>
         <span class="nav-label">在庫一覧</span>
+      </button>
+      <button class="nav-btn" data-view="stocktake">
+        <span class="nav-icon">🧮</span>
+        <span class="nav-label">棚卸し</span>
       </button>
       <button class="nav-btn" data-view="pricelist">
         <span class="nav-icon">🖨</span>

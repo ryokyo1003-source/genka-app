@@ -86,6 +86,7 @@ const MedicineService = {
       unit: s(row[5]),
       registeredDate: FormatUtils.toDateOnly(row[6]),
       notes: s(row[7]),
+      pittoCode: s(row[8]).trim(),   // I列: pittoの物品コード（空欄 = pitto外）
     };
   },
 

@@ -5,6 +5,7 @@ const InventoryListView = {
   _searchTerm: '',
   _filterVendor: '',
   _filterCategory: '',
+  _filterPitto: '',       // '' | 'pitto' | 'manual'
   _expanded: new Set(),   // 他業者の価格を開いている薬品（グループキー）
 
   render() {
@@ -24,6 +25,7 @@ const InventoryListView = {
     this._searchTerm  = '';
     this._filterVendor   = '';
     this._filterCategory = '';
+    this._filterPitto    = '';
     this._expanded    = new Set();
     this._renderTable();
   },
@@ -52,6 +54,7 @@ const InventoryListView = {
           unit:         med.unit || '',
           category:     med.category || '',
           ingredient:   med.ingredient || '',
+          isPitto:      PittoService.isPitto(med),
           vendorId:     price.vendorId,
           vendorName:   vendor?.name || price.vendorId,
           price:        price.price,
@@ -139,6 +142,13 @@ const InventoryListView = {
     // カテゴリフィルタ
     if (this._filterCategory) {
       filtered = filtered.filter(r => r.category === this._filterCategory);
+    }
+
+    // pitto管理フィルタ（棚卸しで数え方を分けるため）
+    if (this._filterPitto === 'pitto') {
+      filtered = filtered.filter(r => r.isPitto);
+    } else if (this._filterPitto === 'manual') {
+      filtered = filtered.filter(r => !r.isPitto);
     }
 
     // ソート
@@ -241,7 +251,7 @@ const InventoryListView = {
           <td class="inv-col-name">
             ${child
               ? `<div class="inv-child-name">└ ${this._esc(r.medicineName)}</div>`
-              : `<div class="inv-med-name">${this._esc(r.medicineName)}</div>
+              : `<div class="inv-med-name">${r.isPitto ? '<span class="badge badge-pitto" title="pittoで数量管理している品目">pitto</span> ' : ''}${this._esc(r.medicineName)}</div>
                  <div class="inv-med-sub">${this._esc(r.specification)}${r.unit ? ' / ' + this._esc(r.unit) : ''}</div>`}
             ${retailHtml}
           </td>
@@ -297,6 +307,11 @@ const InventoryListView = {
           <select class="form-select" id="inv-filter-cat">
             <option value="">全カテゴリ</option>
             ${catOpts}
+          </select>
+          <select class="form-select st-pitto-filter" id="inv-filter-pitto">
+            <option value="">pitto: すべて</option>
+            <option value="pitto" ${this._filterPitto === 'pitto' ? 'selected' : ''}>pitto管理のみ</option>
+            <option value="manual" ${this._filterPitto === 'manual' ? 'selected' : ''}>pitto外（手で数える）</option>
           </select>
         </div>
       </div>
@@ -397,6 +412,12 @@ const InventoryListView = {
     // カテゴリフィルタ
     document.getElementById('inv-filter-cat')?.addEventListener('change', (e) => {
       this._filterCategory = e.target.value;
+      this._renderTable();
+    });
+
+    // pitto管理フィルタ
+    document.getElementById('inv-filter-pitto')?.addEventListener('change', (e) => {
+      this._filterPitto = e.target.value;
       this._renderTable();
     });
 
@@ -652,7 +673,7 @@ const InventoryListView = {
 
   _exportCsv(rows) {
     const headers = ['薬品名', '規格', '単位', 'カテゴリ', '成分', '業者', '単価', '税込',
-                     '入数', 'パッケージ合計金額', '希望小売価格', 'キャンペーン', 'キャンペーン終了日', '適用日'];
+                     '入数', 'パッケージ合計金額', '希望小売価格', 'キャンペーン', 'キャンペーン終了日', '適用日', '在庫管理'];
     const csvRows = rows.map(r => [
       r.medicineName,
       r.specification,
@@ -668,6 +689,7 @@ const InventoryListView = {
       r.isCampaign ? 'あり' : '',
       r.campaignEndDate || '',
       r.effectiveDate,
+      r.isPitto ? 'pitto' : '手で数える',
     ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
 
     const csv  = '\uFEFF' + [headers.join(','), ...csvRows].join('\r\n');

@@ -1,6 +1,6 @@
 // Service Worker - キャッシュバージョン管理
 // ★ バージョンを変えると全キャッシュがリセットされます
-const CACHE_NAME = 'yakuzai-v26';
+const CACHE_NAME = 'yakuzai-v27';
 
 const ASSETS = [
   './',
@@ -15,6 +15,7 @@ const ASSETS = [
   './js/medicine-service.js',
   './js/price-service.js',
   './js/compare-service.js',
+  './js/pitto-service.js',
   './js/price-alert-service.js',
   './js/components.js',
   './js/upload-view.js',
@@ -25,6 +26,7 @@ const ASSETS = [
   './js/order-view.js',
   './js/inventory-list-view.js',
   './js/price-list-view.js',
+  './js/stocktake-view.js',
   './js/app.js',
 ];
 

@@ -1698,3 +1698,41 @@ body {
   color: #b06000;
   margin-bottom: 8px;
 }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+/* v27: 棚卸し（pitto管理品と手で数える品目の判別）  */
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.badge-pitto { background: #e6f4ea; color: #137333; border: 1px solid #81c995; font-weight: 600; }
+.badge-manual { background: #fef7e0; color: #b06000; border: 1px solid #f9ab00; }
+.st-summary { display: flex; gap: 8px; margin-bottom: 8px; }
+.st-stat { flex: 1; background: var(--card-bg); border-radius: 12px; padding: 10px; text-align: center; }
+.st-stat-num { font-size: 22px; font-weight: 700; }
+.st-stat-label { font-size: 11px; color: var(--text-secondary); }
+.st-stat-pitto .st-stat-num { color: #137333; }
+.st-stat-manual .st-stat-num { color: #b06000; }
+.st-note { font-size: 12px; color: var(--text-secondary); margin: 4px 0 10px; }
+.st-warn { font-size: 12px; color: var(--danger); margin: 4px 0 10px; }
+.st-help { font-size: 12px; color: var(--text-secondary); margin: 4px 0 10px; line-height: 1.5; }
+.st-paste { margin-top: 8px; font-size: 13px; }
+.st-paste textarea { margin: 6px 0; font-family: monospace; font-size: 12px; }
+.st-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.st-tab, .st-mode {
+  border: 1px solid var(--border, #dadce0); background: #fff; border-radius: 16px;
+  padding: 4px 12px; font-size: 12px; cursor: pointer;
+}
+.st-tab.active, .st-mode.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.st-select { width: 100%; font-size: 12px; margin-bottom: 4px; }
+.st-find { width: 100%; font-size: 12px; }
+.st-num { text-align: right; white-space: nowrap; }
+.st-actions { display: flex; gap: 8px; margin-top: 12px; }
+.st-list-card .inv-filters { margin-bottom: 8px; flex-wrap: wrap; }
+.st-list-card #st-search { flex: 2; min-width: 140px; }
+.inv-filters .st-pitto-filter { flex: 1; min-width: 0; }
+
+@media print {
+  .st-summary, .st-note, .st-warn, .view-content > h2 { display: none !important; }
+  .st-list-card { box-shadow: none !important; padding: 0 !important; }
+  .st-list-table th.print-only, .st-list-table td.print-only { display: table-cell !important; min-width: 60px; }
+  .st-list-table { display: table !important; font-size: 11px; }
+  .st-list-table th, .st-list-table td { border: 1px solid #999; padding: 4px 6px; }
+}
